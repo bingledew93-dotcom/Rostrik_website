@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rostrik.com.au/sitemap.xml

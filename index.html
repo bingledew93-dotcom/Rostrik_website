@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rostrik — Alarm &amp; Shift Planner for rotating rosters</title>
+<meta name="description" content="Rostrik builds your shift rotation once, then sets the right wake-up alarm before every day, afternoon and night shift — automatically. Free on Google Play.">
+<link rel="canonical" href="https://rostrik.com.au/">
+
+<meta name="theme-color" content="#050a16">
+<meta name="color-scheme" content="dark">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rostrik">
+<meta property="og:title" content="Rostrik — Alarm &amp; Shift Planner">
+<meta property="og:description" content="Your roster. Your alarm. Every time. Rostrik sets the right alarm before every shift, so a rotating roster never costs you a wake-up.">
+<meta property="og:url" content="https://rostrik.com.au/">
+<meta property="og:image" content="https://rostrik.com.au/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Rostrikapps">
+<meta name="twitter:title" content="Rostrik — Alarm &amp; Shift Planner">
+<meta name="twitter:description" content="Your roster. Your alarm. Every time.">
+<meta name="twitter:image" content="https://rostrik.com.au/assets/img/og-image.jpg">
+
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rostrik.com.au/#org",
+      "name": "Rostrik",
+      "url": "https://rostrik.com.au/",
+      "logo": "https://rostrik.com.au/assets/img/icon-512.png",
+      "email": "rostrikapps@gmail.com",
+      "sameAs": [
+        "https://www.facebook.com/share/1JUki1wME6/",
+        "https://www.instagram.com/rostrikapps",
+        "https://www.tiktok.com/@rostrikapps",
+        "https://x.com/Rostrikapps"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://rostrik.com.au/#website",
+      "url": "https://rostrik.com.au/",
+      "name": "Rostrik",
+      "publisher": { "@id": "https://rostrik.com.au/#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Rostrik — Alarm & Shift Planner",
+      "operatingSystem": "Android",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://play.google.com/store/apps/details?id=com.rostrik.app",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.rostrik.app",
+      "publisher": { "@id": "https://rostrik.com.au/#org" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ======================================================================
+     Header
+     ====================================================================== -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Rostrik home">
+      <img class="brand__mark" src="/assets/img/logo-mark.png" alt="" width="38" height="38">
+      <span>
+        <span class="brand__word">ROS<span>TRIK</span></span>
+        <span class="brand__tag">Alarm &amp; Shift Planner</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false"
+            aria-controls="primary-nav" aria-label="Toggle navigation">
+      <span class="nav-toggle__bars"></span>
+    </button>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#try">Try it</a>
+      <a href="#screens">Screens</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn--primary btn--sm header-cta"
+         href="https://play.google.com/store/apps/details?id=com.rostrik.app"
+         target="_blank" rel="noopener">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ====================================================================
+       Hero
+       ==================================================================== -->
+  <section class="hero">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="grid-lines" aria-hidden="true"></div>
+    <canvas id="constellation" aria-hidden="true"></canvas>
+
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="hero__badge">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>Available now on Android · <b>iOS in development</b></span>
+        </p>
+
+        <h1>
+          <span class="line">Your roster.</span>
+          <span class="line">Your alarm.</span>
+          <span class="line accent">Every time.</span>
+        </h1>
+
+        <p class="hero__lede">
+          Rotating rosters break ordinary alarm apps. Build your rotation in Rostrik once,
+          and it sets the right wake-up before every day, afternoon and night shift —
+          then gets out of your way.
+        </p>
+
+        <div class="store-row">
+          <a class="store-badge"
+             href="https://play.google.com/store/apps/details?id=com.rostrik.app"
+             target="_blank" rel="noopener">
+            <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#00a0ff" d="M3.6 1.3C3.2 1.7 3 2.3 3 3.1v17.8c0 .8.2 1.4.6 1.8l.1.1L13.5 13v-.2L3.6 1.3z"/>
+              <path fill="#ffbc00" d="m16.9 16.2-3.4-3.4v-.2l3.4-3.4.1.1 4 2.3c1.1.7 1.1 1.8 0 2.4l-4.1 2.2z"/>
+              <path fill="#ff3a44" d="M17 16.2 13.5 12.7 3.6 22.7c.4.4 1 .4 1.7 0l11.7-6.5z"/>
+              <path fill="#00c853" d="M17 9.3 5.3 2.7c-.7-.4-1.3-.3-1.7.1l9.9 9.9L17 9.3z"/>
+            </svg>
+            <span class="store-badge__text">
+              <span class="store-badge__sm">Get it on</span>
+              <span class="store-badge__lg">Google Play</span>
+            </span>
+          </a>
+
+          <!-- When the iOS build is live, swap this <div> for an <a href="APP_STORE_URL"
+               class="store-badge" target="_blank" rel="noopener"> and drop the
+               "coming soon" pill and the --soon modifier. -->
+          <div class="store-badge store-badge--soon" aria-label="Apple App Store — coming soon">
+            <svg class="store-badge__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.05 12.53c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.63-1.71-3.2-1.73-1.36-.14-2.66.8-3.35.8-.69 0-1.76-.78-2.89-.76-1.49.02-2.86.86-3.62 2.19-1.55 2.68-.4 6.64 1.11 8.81.74 1.06 1.62 2.25 2.77 2.21 1.11-.05 1.53-.72 2.88-.72 1.34 0 1.73.72 2.9.7 1.2-.02 1.96-1.08 2.69-2.15.85-1.23 1.2-2.42 1.22-2.48-.03-.01-2.34-.9-2.36-3.56M14.9 5.6c.61-.74 1.02-1.77.91-2.8-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.7-.93 2.7.98.08 1.98-.5 2.59-1.22"/>
+            </svg>
+            <span class="store-badge__text">
+              <span class="store-badge__sm">Coming to the</span>
+              <span class="store-badge__lg">App Store</span>
+            </span>
+            <span class="pill-soon">Soon</span>
+          </div>
+        </div>
+
+        <div class="hero__proof">
+          <div class="proof-item">
+            <strong>Free on Google Play</strong>
+            <span>Android, available today</span>
+          </div>
+          <div class="proof-item">
+            <strong>Any rotation</strong>
+            <span>4/4, 7/7, Panama or your own</span>
+          </div>
+          <div class="proof-item">
+            <strong>Alarms that follow</strong>
+            <span>Day, afternoon and night</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="float-chip float-chip--alarm">
+          <span class="float-chip__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>
+            </svg>
+          </span>
+          <span>04:30
+            <small>Night shift · alarm set</small>
+          </span>
+        </div>
+
+        <div class="float-chip float-chip--shift">
+          <span class="float-chip__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/>
+              <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>
+            </svg>
+          </span>
+          <span>Day 2 of 7
+            <small>Rotation on track</small>
+          </span>
+        </div>
+
+        <div class="phone phone--tilt">
+          <span class="phone__notch" aria-hidden="true"></span>
+          <div class="phone__screen" data-screen-cycle>
+            <img class="is-active" src="/assets/img/screens/dashboard.png"
+                 alt="Rostrik dashboard showing the next day shift starting in 6 days and 1 hour" width="312" height="683">
+            <img src="/assets/img/screens/timeline.png"
+                 alt="Rostrik month timeline with colour-coded day, afternoon and night shifts" width="312" height="683" loading="lazy">
+            <img src="/assets/img/screens/alarms.png"
+                 alt="Rostrik alarm setup screen with a one hour thirty minute lead time" width="312" height="683" loading="lazy">
+            <img src="/assets/img/screens/manage.png"
+                 alt="Rostrik roster tools for generating rotations and adding custom shifts" width="312" height="683" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Problem strip
+       ==================================================================== -->
+  <section class="strip">
+    <div class="wrap strip__inner">
+      <div class="strip-item" data-reveal>
+        <span class="strip-item__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M21 8.5c0-3.6-4-6.5-9-6.5S3 4.9 3 8.5c0 5.5-3 6-3 8.5h24c0-2.5-3-3-3-8.5Z"/>
+            <path d="m2 2 20 20"/>
+          </svg>
+        </span>
+        <div>
+          <h3>The phone alarm problem</h3>
+          <p>Seven alarms, four toggles and a mental note. One slip and you sleep through a start.</p>
+        </div>
+      </div>
+
+      <div class="strip-item" data-reveal>
+        <span class="strip-item__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+            <path d="m9 16 2 2 4-4"/>
+          </svg>
+        </span>
+        <div>
+          <h3>Set the roster once</h3>
+          <p>Pick a rotation template or build your own. Rostrik projects it forward for you.</p>
+        </div>
+      </div>
+
+      <div class="strip-item" data-reveal>
+        <span class="strip-item__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m13 2-3 8h6l-3 12"/>
+          </svg>
+        </span>
+        <div>
+          <h3>Alarms take care of themselves</h3>
+          <p>Every shift gets the right wake-up, at the lead time you chose. Days off stay silent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Features
+       ==================================================================== -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">What it does</p>
+        <h2>Built for people who don&rsquo;t work nine to five</h2>
+        <p class="lede">
+          Everything in Rostrik points at one job: making sure the alarm that goes off
+          tomorrow morning is the right one for the shift you&rsquo;re actually on.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="card feature" data-reveal>
+          <span class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>
+            </svg>
+          </span>
+          <h3>Automatic shift alarms</h3>
+          <p>
+            Choose how early you want to be up — anywhere from a few minutes to several hours —
+            and Rostrik arms the alarm before every rostered shift. Nothing to toggle on a Sunday night.
+          </p>
+        </article>
+
+        <article class="card feature feature--blue" data-reveal>
+          <span class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/>
+              <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>
+            </svg>
+          </span>
+          <h3>Rotation builder</h3>
+          <p>
+            Day shifts, night shifts, rotating or fully custom. Generate a repeating pattern from a
+            template, set the day it starts, and the whole roster fills itself in.
+          </p>
+        </article>
+
+        <article class="card feature" data-reveal>
+          <span class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+              <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+            </svg>
+          </span>
+          <h3>Timeline you can read at a glance</h3>
+          <p>
+            Month view or list view, colour-coded by shift type — day, afternoon, night, ad-hoc and
+            leave. Know what next fortnight looks like without counting on your fingers.
+          </p>
+        </article>
+
+        <article class="card feature feature--blue" data-reveal>
+          <span class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6.4 6.4 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </span>
+          <h3>Sleep planning</h3>
+          <p>
+            Night shift wrecks a sleep routine. Rostrik works backwards from your next start so you
+            can see when you actually need to be asleep, not just when to get up.
+          </p>
+        </article>
+
+        <article class="card feature" data-reveal>
+          <span class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>
+            </svg>
+          </span>
+          <h3>One-off shifts and swaps</h3>
+          <p>
+            Picked up an extra? Swapped with someone? Drop a single custom shift onto the roster
+            without disturbing the pattern underneath it.
+          </p>
+        </article>
+
+        <article class="card feature feature--blue" data-reveal>
+          <span class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
+            </svg>
+          </span>
+          <h3>Holiday mode</h3>
+          <p>
+            Pause the schedule while you&rsquo;re on leave and every alarm goes quiet with it.
+            Switch it back on when you land and the rotation picks up where it left off.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       How it works
+       ==================================================================== -->
+  <section class="section section--tight" id="how">
+    <div class="wrap">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">How it works</p>
+        <h2>Four steps and you&rsquo;re done</h2>
+        <p class="lede">Set-up takes about a minute. After that Rostrik runs in the background.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step" data-reveal>
+          <h3>Pick your roster type</h3>
+          <p>Day shifts, night shifts, rotating or custom — start from the pattern closest to yours.</p>
+        </div>
+        <div class="step" data-reveal>
+          <h3>Set the pattern and start date</h3>
+          <p>Tell Rostrik how many days on, how many off, and the day your cycle begins.</p>
+        </div>
+        <div class="step" data-reveal>
+          <h3>Choose your lead time</h3>
+          <p>How long before a shift should the alarm ring? Thirty minutes or three hours — your call.</p>
+        </div>
+        <div class="step" data-reveal>
+          <h3>Automate your alarms</h3>
+          <p>Hit the button once. Every shift from here on gets the right alarm, automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Interactive planner
+       ==================================================================== -->
+  <section class="section" id="try">
+    <div class="wrap">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Try it here</p>
+        <h2>See your rotation before you download</h2>
+        <p class="lede">
+          Pick a pattern and a start date. This is a simplified taste of what the app builds —
+          the roster laid out, and the alarms it would set for you.
+        </p>
+      </div>
+
+      <div class="planner" id="planner" data-reveal>
+
+        <!-- Controls -->
+        <div class="panel panel--controls">
+          <div class="field">
+            <span class="field__label" id="pl-pattern-label">Your rotation</span>
+            <div class="chip-set" role="group" aria-labelledby="pl-pattern-label">
+              <button class="chip" type="button" data-pattern="four-four" aria-pressed="false">
+                4 on / 4 off <small>Days</small>
+              </button>
+              <button class="chip" type="button" data-pattern="seven-seven" aria-pressed="true">
+                7/7 D &amp; N <small>Swing</small>
+              </button>
+              <button class="chip" type="button" data-pattern="panama" aria-pressed="false">
+                2-2-3 <small>Panama</small>
+              </button>
+              <button class="chip" type="button" data-pattern="continental" aria-pressed="false">
+                D / A / N <small>Continental</small>
+              </button>
+              <button class="chip" type="button" data-pattern="custom" aria-pressed="false">
+                Custom <small>Your own</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="field" id="pl-custom" hidden>
+            <span class="field__label">Custom pattern</span>
+            <div class="field-row">
+              <label class="stack">
+                <span class="mini-label">Days on</span>
+                <input class="input" id="pl-on" type="number" min="1" max="14" step="1"
+                       inputmode="numeric">
+              </label>
+              <label class="stack">
+                <span class="mini-label">Days off</span>
+                <input class="input" id="pl-off" type="number" min="1" max="14" step="1"
+                       inputmode="numeric">
+              </label>
+            </div>
+            <label class="stack" style="margin-top:.9rem">
+              <span class="mini-label">Shift type</span>
+              <select class="select" id="pl-type">
+                <option value="day">Day shifts</option>
+                <option value="arvo">Afternoon shifts</option>
+                <option value="night">Night shifts</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="pl-start">Roster starts</label>
+            <input class="input" id="pl-start" type="date">
+          </div>
+
+          <div class="field" data-time-field="day">
+            <label for="pl-time-day">Day shift starts</label>
+            <input class="input" id="pl-time-day" type="time" value="06:00" data-time-input="day">
+          </div>
+
+          <div class="field" data-time-field="arvo" hidden>
+            <label for="pl-time-arvo">Afternoon shift starts</label>
+            <input class="input" id="pl-time-arvo" type="time" value="14:00" data-time-input="arvo">
+          </div>
+
+          <div class="field" data-time-field="night" hidden>
+            <label for="pl-time-night">Night shift starts</label>
+            <input class="input" id="pl-time-night" type="time" value="18:00" data-time-input="night">
+          </div>
+
+          <div class="field">
+            <label for="pl-lead">Alarm lead time</label>
+            <div class="range-wrap">
+              <input id="pl-lead" type="range" min="15" max="240" step="15" value="90">
+              <output class="range-value" id="pl-lead-out" for="pl-lead">1 h 30 min</output>
+            </div>
+          </div>
+
+          <div class="panel__foot">
+            <p class="planner-note">
+              This is the roster maths only. In the app, Rostrik also handles leave,
+              one-off shifts, sleep planning &mdash; and actually rings the alarm.
+            </p>
+            <a class="btn btn--ghost btn--sm"
+               href="https://play.google.com/store/apps/details?id=com.rostrik.app"
+               target="_blank" rel="noopener">Get Rostrik on Google Play</a>
+          </div>
+        </div>
+
+        <!-- Output -->
+        <div class="panel preview">
+          <div class="preview__head">
+            <div>
+              <div class="preview__title" id="pl-cal-title">Month</div>
+              <div class="preview__sub" id="pl-summary"></div>
+            </div>
+            <div class="month-nav">
+              <button class="nav-btn" type="button" id="pl-prev" aria-label="Previous month">&lsaquo;</button>
+              <button class="nav-btn" type="button" id="pl-next" aria-label="Next month">&rsaquo;</button>
+            </div>
+          </div>
+
+          <div class="cal" id="pl-cal" role="img" aria-label="Roster calendar preview"></div>
+
+          <div class="legend">
+            <span><i class="lg-day"></i> Day</span>
+            <span><i class="lg-arvo"></i> Afternoon</span>
+            <span><i class="lg-night"></i> Night</span>
+            <span><i class="lg-off"></i> Off</span>
+          </div>
+
+          <div>
+            <span class="field__label">Your next alarms</span>
+            <ul class="alarms" id="pl-alarms"></ul>
+            <p class="planner-note" id="pl-empty" hidden>
+              No shifts coming up with these settings — try a different start date.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Screens
+       ==================================================================== -->
+  <section class="section" id="screens">
+    <div class="wrap">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Inside the app</p>
+        <h2>Dark, quick and out of your way</h2>
+        <p class="lede">A dark, uncluttered interface built to be used half-awake.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="gallery" tabindex="0" aria-label="App screenshots, scroll horizontally">
+        <figure class="shot" data-reveal>
+          <div class="phone">
+            <span class="phone__notch" aria-hidden="true"></span>
+            <div class="phone__screen">
+              <img src="/assets/img/screens/dashboard.png" alt="Dashboard showing the next day shift and rotation progress" width="312" height="683" loading="lazy">
+            </div>
+          </div>
+          <figcaption>
+            <h3>Dashboard</h3>
+            <p>Your next shift, the countdown to it, and where you are in the rotation.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-reveal>
+          <div class="phone">
+            <span class="phone__notch" aria-hidden="true"></span>
+            <div class="phone__screen">
+              <img src="/assets/img/screens/timeline.png" alt="Month timeline with colour-coded shifts" width="312" height="683" loading="lazy">
+            </div>
+          </div>
+          <figcaption>
+            <h3>Timeline</h3>
+            <p>The whole month, colour-coded. Swap to list view when you want detail.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-reveal>
+          <div class="phone">
+            <span class="phone__notch" aria-hidden="true"></span>
+            <div class="phone__screen">
+              <img src="/assets/img/screens/roster-type.png" alt="Choosing a roster type: day, night, rotating or custom" width="312" height="683" loading="lazy">
+            </div>
+          </div>
+          <figcaption>
+            <h3>Roster setup</h3>
+            <p>Day, night, rotating or custom — start from whatever matches your job.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-reveal>
+          <div class="phone">
+            <span class="phone__notch" aria-hidden="true"></span>
+            <div class="phone__screen">
+              <img src="/assets/img/screens/alarms.png" alt="Arming alarms with a chosen lead time" width="312" height="683" loading="lazy">
+            </div>
+          </div>
+          <figcaption>
+            <h3>Arm your alarms</h3>
+            <p>Set the lead time once, then let Rostrik handle every wake-up after that.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot" data-reveal>
+          <div class="phone">
+            <span class="phone__notch" aria-hidden="true"></span>
+            <div class="phone__screen">
+              <img src="/assets/img/screens/manage.png" alt="Roster tools: generate rotation, add custom shift, pause schedule" width="312" height="683" loading="lazy">
+            </div>
+          </div>
+          <figcaption>
+            <h3>Manage</h3>
+            <p>Generate a rotation, drop in a one-off, or pause everything while you&rsquo;re on leave.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Audience
+       ==================================================================== -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Who it&rsquo;s for</p>
+        <h2>If your week doesn&rsquo;t repeat, Rostrik is for you</h2>
+      </div>
+
+      <div class="audience">
+        <div class="aud" data-reveal>
+          <span class="aud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2v6a6 6 0 0 0 12 0V2"/><path d="M4 2h4M16 2h4"/><circle cx="18" cy="18" r="3"/>
+              <path d="M12 14v1a3 3 0 0 0 3 3"/>
+            </svg>
+          </span>
+          Nurses &amp; health
+        </div>
+
+        <div class="aud" data-reveal>
+          <span class="aud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 18h20"/><path d="M4 18a8 8 0 0 1 16 0"/><path d="M10 10V5a2 2 0 0 1 4 0v5"/>
+            </svg>
+          </span>
+          Mining &amp; FIFO
+        </div>
+
+        <div class="aud" data-reveal>
+          <span class="aud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 18v-5a5 5 0 0 1 10 0v5"/><path d="M5 18h14a2 2 0 0 1 2 2v1H3v-1a2 2 0 0 1 2-2Z"/>
+              <path d="M12 4V2M4.9 7 3.5 5.6M19.1 7l1.4-1.4"/>
+            </svg>
+          </span>
+          Emergency services
+        </div>
+
+        <div class="aud" data-reveal>
+          <span class="aud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5Z"/>
+            </svg>
+          </span>
+          Security
+        </div>
+
+        <div class="aud" data-reveal>
+          <span class="aud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a4 4 0 0 1-5 5L4 17v3h3l5.7-5.7a4 4 0 0 1 5-5l2-2-2.9-2.9Z"/>
+            </svg>
+          </span>
+          Trades &amp; industry
+        </div>
+
+        <div class="aud" data-reveal>
+          <span class="aud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><path d="M17 9h2a3 3 0 0 1 0 6h-2"/>
+              <path d="M7 2v3M11 2v3"/>
+            </svg>
+          </span>
+          Hospitality
+        </div>
+
+        <div class="aud" data-reveal>
+          <span class="aud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+            </svg>
+          </span>
+          Transport &amp; logistics
+        </div>
+
+        <div class="aud" data-reveal>
+          <span class="aud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21V10l6 4V10l6 4V6l6 4v11Z"/><path d="M3 21h18"/>
+            </svg>
+          </span>
+          Manufacturing
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       FAQ
+       ==================================================================== -->
+  <section class="section" id="faq">
+    <div class="wrap wrap--narrow">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2>The short answers</h2>
+      </div>
+
+      <div class="faq">
+        <details data-reveal>
+          <summary>Which rosters does Rostrik handle?</summary>
+          <div class="faq__body">
+            Rostrik is built around repeating rotations — days on and days off in a pattern that
+            cycles. Start from a day, night, rotating or custom template, set how the cycle runs and
+            when it starts, and the roster projects forward from there. One-off shifts sit on top of
+            the pattern without breaking it.
+          </div>
+        </details>
+
+        <details data-reveal>
+          <summary>How far ahead does the alarm ring?</summary>
+          <div class="faq__body">
+            You choose the lead time — how long before a shift starts you want to be woken. Set it
+            once during setup and it applies to every rostered shift, so a night shift and a day
+            shift each get their own correct wake-up time.
+          </div>
+        </details>
+
+        <details data-reveal>
+          <summary>What happens on my days off?</summary>
+          <div class="faq__body">
+            Nothing. Rostrik only arms alarms for days you&rsquo;re actually rostered on. Days off
+            stay silent, and if you&rsquo;re heading away you can switch on Pause Schedule to
+            silence everything until you&rsquo;re back.
+          </div>
+        </details>
+
+        <details data-reveal>
+          <summary>Is there an iPhone version?</summary>
+          <div class="faq__body">
+            Rostrik is on Android now, and an iOS version is in development. Follow
+            <a href="https://www.instagram.com/rostrikapps" target="_blank" rel="noopener">@rostrikapps</a>
+            on Instagram or X and you&rsquo;ll hear the moment it lands on the App Store.
+          </div>
+        </details>
+
+        <details data-reveal>
+          <summary>My roster changed at short notice — now what?</summary>
+          <div class="faq__body">
+            Add a custom shift for the day you picked up, or adjust the rotation from the Manage
+            screen. The timeline and the alarms update together, so you don&rsquo;t have to remember
+            to fix the alarm separately.
+          </div>
+        </details>
+
+        <details data-reveal>
+          <summary>How do I get help or send feedback?</summary>
+          <div class="faq__body">
+            Email <a href="mailto:rostrikapps@gmail.com">rostrikapps@gmail.com</a> — feature
+            requests and bug reports both welcome. If it&rsquo;s something other shift workers would
+            want too, it goes on the list.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       CTA
+       ==================================================================== -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta" data-reveal>
+        <span class="cta__glow" aria-hidden="true"></span>
+        <p class="eyebrow">Get started</p>
+        <h2>Stop setting alarms one at a time</h2>
+        <p class="lede">
+          Build your rotation once. Let Rostrik do the waking up — for this swing and every one after it.
+        </p>
+        <div class="store-row">
+          <a class="btn btn--primary"
+             href="https://play.google.com/store/apps/details?id=com.rostrik.app"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#00a0ff" d="M3.6 1.3C3.2 1.7 3 2.3 3 3.1v17.8c0 .8.2 1.4.6 1.8l.1.1L13.5 13v-.2L3.6 1.3z"/>
+              <path fill="#ffbc00" d="m16.9 16.2-3.4-3.4v-.2l3.4-3.4.1.1 4 2.3c1.1.7 1.1 1.8 0 2.4l-4.1 2.2z"/>
+              <path fill="#ff3a44" d="M17 16.2 13.5 12.7 3.6 22.7c.4.4 1 .4 1.7 0l11.7-6.5z"/>
+              <path fill="#00c853" d="M17 9.3 5.3 2.7c-.7-.4-1.3-.3-1.7.1l9.9 9.9L17 9.3z"/>
+            </svg>
+            Download on Google Play
+          </a>
+          <a class="btn btn--ghost" href="mailto:rostrikapps@gmail.com">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================================
+     Footer
+     ====================================================================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Rostrik home">
+          <img class="brand__mark" src="/assets/img/logo-mark.png" alt="" width="38" height="38">
+          <span>
+            <span class="brand__word">ROS<span>TRIK</span></span>
+            <span class="brand__tag">Alarm &amp; Shift Planner</span>
+          </span>
+        </a>
+        <p>Roster-aware alarms for shift workers. Build the rotation once, wake up on time every time.</p>
+
+        <div class="socials">
+          <a class="social" href="https://www.facebook.com/share/1JUki1wME6/" target="_blank" rel="noopener me" aria-label="Rostrik on Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07"/></svg>
+          </a>
+          <a class="social" href="https://www.instagram.com/rostrikapps" target="_blank" rel="noopener me" aria-label="Rostrik on Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0m0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84M12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4m6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44"/></svg>
+          </a>
+          <a class="social" href="https://www.tiktok.com/@rostrikapps" target="_blank" rel="noopener me" aria-label="Rostrik on TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/></svg>
+          </a>
+          <a class="social" href="https://x.com/Rostrikapps" target="_blank" rel="noopener me" aria-label="Rostrik on X">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>App</h4>
+        <ul>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#try">Try the planner</a></li>
+          <li><a href="/#screens">Screenshots</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=com.rostrik.app" target="_blank" rel="noopener">Google Play</a></li>
+          <li><span style="color:var(--muted)">App Store — coming soon</span></li>
+          <li><a href="mailto:rostrikapps@gmail.com">rostrikapps@gmail.com</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> Rostrik. All rights reserved.</p>
+      <nav aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="mailto:rostrikapps@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/planner.js" defer></script>
+</body>
+</html>

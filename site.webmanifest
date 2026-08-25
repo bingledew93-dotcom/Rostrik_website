@@ -1,0 +1,14 @@
+{
+  "name": "Rostrik — Alarm & Shift Planner",
+  "short_name": "Rostrik",
+  "description": "Roster-aware alarms for shift workers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050a16",
+  "theme_color": "#050a16",
+  "icons": [
+    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
