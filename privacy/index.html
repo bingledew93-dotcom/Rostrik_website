@@ -4,22 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Rostrik</title>
-<meta name="description" content="How Rostrik collects, uses and protects your information.">
+<meta name="description" content="How the Rostrik app handles your information: no account, no analytics, and your roster stays on your device.">
 <link rel="canonical" href="https://rostrik.com.au/privacy/">
 <meta name="theme-color" content="#050a16">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Privacy Policy — Rostrik">
-<meta property="og:description" content="How Rostrik collects, uses and protects your information.">
+<meta property="og:description" content="How the Rostrik app handles your information: no account, no analytics, and your roster stays on your device.">
 <meta property="og:url" content="https://rostrik.com.au/privacy/">
 <meta property="og:image" content="https://rostrik.com.au/assets/img/og-image.jpg">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="/assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -59,12 +57,12 @@
     <div class="wrap wrap--narrow" style="position:relative;z-index:2">
       <p class="eyebrow">Legal</p>
       <h1>Privacy Policy</h1>
-      <p class="lede">How Rostrik handles the information you put into the app and this website.</p>
+      <p class="lede">How the Rostrik app handles your information.</p>
       <p class="updated">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
         </svg>
-        Last updated: <!-- UPDATE THIS DATE when you paste the policy in -->TBC
+        Last updated: <time datetime="2026-06-14">14 June 2026</time>
       </p>
     </div>
   </section>
@@ -72,90 +70,206 @@
   <section class="section">
     <div class="wrap wrap--narrow">
 
-      <!-- ================================================================
-           PLACEHOLDER — DELETE THIS BLOCK once the real policy is pasted in
-           ================================================================ -->
-      <div class="placeholder">
-        <h3>For the site owner — remove before publishing</h3>
+      <div class="prose">
         <p>
-          Paste the Privacy Policy text from the Google&nbsp;Sites version of rostrik.com.au into
-          the sections below. The headings are a standard skeleton — rename, reorder or delete any
-          that don&rsquo;t apply, and delete this box and the &ldquo;Contents&rdquo; entries you
-          don&rsquo;t use.
+          This Privacy Policy explains how the Rostrik mobile application (&ldquo;Rostrik&rdquo;,
+          &ldquo;the app&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) handles
+          information. Rostrik is operated by Rostrik Pty. Ltd., based in Queensland, Australia.
         </p>
-        <p style="margin-bottom:0">
-          Then set the <strong>Last updated</strong> date above. This page must stay reachable at
-          <code>/privacy/</code> because that URL is what your Google&nbsp;Play listing points to.
+        <p>
+          If you have any questions about this policy, contact us at
+          <a href="mailto:rostrikapps@gmail.com">rostrikapps@gmail.com</a>.
         </p>
       </div>
 
-      <div class="callout">
+      <div class="callout callout--summary">
         <span class="callout__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>
+            <rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>
           </svg>
         </span>
         <div>
-          <strong>Questions about your data?</strong> Email
-          <a href="mailto:rostrikapps@gmail.com">rostrikapps@gmail.com</a> and we&rsquo;ll come back
-          to you.
+          <h2 id="short-version">The short version</h2>
+          <p>
+            Rostrik is designed to work entirely on your device. We have built it so that you do not
+            have to create an account, and so that your roster, shifts, alarms and settings stay on your
+            phone. We do not run servers that store your personal information, and we do not sell your
+            data to anyone.
+          </p>
+          <p>
+            The rest of this document explains this in the detail required by app stores and privacy law.
+          </p>
         </div>
       </div>
 
       <nav class="toc" aria-label="Contents">
         <h2>Contents</h2>
         <ol>
-          <li><a href="#who-we-are">Who we are</a></li>
-          <li><a href="#what-we-collect">What we collect</a></li>
-          <li><a href="#how-we-use-it">How we use it</a></li>
-          <li><a href="#permissions">Device permissions</a></li>
-          <li><a href="#storage">Where your data is stored</a></li>
-          <li><a href="#sharing">Sharing and third parties</a></li>
-          <li><a href="#retention">How long we keep it</a></li>
-          <li><a href="#your-rights">Your rights and choices</a></li>
-          <li><a href="#children">Children&rsquo;s privacy</a></li>
+          <li><a href="#on-device">Information the app accesses and stores on your device</a></li>
+          <li><a href="#permissions">Device permissions Rostrik requests, and why</a></li>
+          <li><a href="#collection">Information we collect about you</a></li>
+          <li><a href="#use">How we use information</a></li>
+          <li><a href="#sharing">Sharing and disclosure</a></li>
+          <li><a href="#retention">Data retention and deletion</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#your-rights">Your rights</a></li>
+          <li><a href="#international">International users</a></li>
           <li><a href="#changes">Changes to this policy</a></li>
-          <li><a href="#contact">Contact us</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ol>
+        <p class="toc__extra">Also on this page: <a href="#website">Website privacy notice</a></p>
       </nav>
 
       <div class="prose">
-        <h2 id="who-we-are">1. Who we are</h2>
-        <p>[Paste your &ldquo;who we are&rdquo; text here.]</p>
-
-        <h2 id="what-we-collect">2. What we collect</h2>
-        <p>[Paste the categories of information Rostrik collects here.]</p>
-
-        <h2 id="how-we-use-it">3. How we use it</h2>
-        <p>[Paste how that information is used here.]</p>
-
-        <h2 id="permissions">4. Device permissions</h2>
-        <p>[Paste the explanation of the Android permissions the app requests &mdash; alarms, notifications, and anything else &mdash; and why each is needed.]</p>
-
-        <h2 id="storage">5. Where your data is stored</h2>
-        <p>[Paste your data storage and security text here.]</p>
-
-        <h2 id="sharing">6. Sharing and third parties</h2>
-        <p>[Paste your third-party/sharing text here.]</p>
-
-        <h2 id="retention">7. How long we keep it</h2>
-        <p>[Paste your retention text here.]</p>
-
-        <h2 id="your-rights">8. Your rights and choices</h2>
-        <p>[Paste the section on access, correction, deletion and complaints here.]</p>
-
-        <h2 id="children">9. Children&rsquo;s privacy</h2>
-        <p>[Paste your children&rsquo;s privacy text here.]</p>
-
-        <h2 id="changes">10. Changes to this policy</h2>
-        <p>[Paste your &ldquo;we may update this policy&rdquo; text here.]</p>
-
-        <h2 id="contact">11. Contact us</h2>
+        <h2 id="on-device">1. Information the app accesses and stores on your device</h2>
+        <p>To do its job, Rostrik stores the following information locally on your device only:</p>
+        <ul>
+          <li>Shift and roster data you enter (shift times, presets, patterns and related notes).</li>
+          <li>Alarm and notification settings, including auto-alarm offsets and alarm bundles you configure.</li>
+          <li>App preferences such as theme and display options.</li>
+        </ul>
         <p>
-          Questions about this policy or about your information can be sent to
+          This information is stored on your device using your device&rsquo;s local storage. It is not
+          transmitted to us or to any third party by the app. If you uninstall Rostrik, this information
+          is removed from your device.
+        </p>
+
+        <h2 id="permissions">2. Device permissions Rostrik requests, and why</h2>
+        <p>
+          Rostrik asks for the following permissions. Each is used solely to deliver the feature described
+          and not for any other purpose:
+        </p>
+        <ul>
+          <li>
+            <strong>Calendar access</strong> &mdash; so that Rostrik can read and/or write shift events to
+            your device&rsquo;s calendar at your request. Calendar data accessed by Rostrik stays on your
+            device and is not sent to us.
+          </li>
+          <li>
+            <strong>Alarms and reminders / exact alarm scheduling</strong> &mdash; so that alarms fire
+            reliably at the times you set.
+          </li>
+          <li>
+            <strong>Notifications</strong> &mdash; so that Rostrik can display alarm and reminder
+            notifications.
+          </li>
+          <li>
+            <strong>Run at startup / background operation</strong> &mdash; so that scheduled alarms survive
+            a device restart.
+          </li>
+        </ul>
+        <p>
+          You can review and revoke these permissions at any time in your device&rsquo;s system settings.
+          Revoking a permission may stop the related feature from working.
+        </p>
+
+        <h2 id="collection">3. Information we collect about you</h2>
+        <p>
+          We do not collect, transmit, store on our servers, or share any personal information about you.
+          Rostrik operates entirely offline and does not send your roster, shifts, settings, calendar data,
+          or any identifiers to us or to any third party. We do not use advertising, analytics, or
+          crash-reporting services in the app.
+        </p>
+
+        <h2 id="use">4. How we use information</h2>
+        <p>
+          Because Rostrik stores your data on your device, that data is used only to provide the app&rsquo;s
+          features to you &mdash; scheduling alarms, displaying your roster, and managing your settings. We
+          do not use your data for advertising, profiling, or any purpose other than operating the app on
+          your device.
+        </p>
+
+        <h2 id="sharing">5. Sharing and disclosure</h2>
+        <p>
+          We do not sell your personal information. Because your data remains on your device and is not
+          transmitted to us, there is no personal information for us to share or disclose. We may disclose
+          information only where required to do so by law.
+        </p>
+
+        <h2 id="retention">6. Data retention and deletion</h2>
+        <p>Your data is retained on your device for as long as Rostrik is installed. You control it directly:</p>
+        <ul>
+          <li>To delete specific data, remove the relevant shifts, presets or settings within the app.</li>
+          <li>To delete all app data, clear the app&rsquo;s storage in your device settings, or uninstall Rostrik.</li>
+        </ul>
+
+        <h2 id="children">7. Children</h2>
+        <p>
+          Rostrik is intended for use by adults in a workforce context and is not directed at children. We
+          do not knowingly collect personal information from children.
+        </p>
+
+        <h2 id="security">8. Security</h2>
+        <p>
+          We have designed Rostrik so that your information stays on your device, which avoids the risks
+          associated with transmitting and storing personal data on external servers. The security of data
+          on your device also depends on your own device security (such as your screen lock and operating
+          system updates). No method of storage is completely secure, and we cannot guarantee absolute
+          security.
+        </p>
+
+        <h2 id="your-rights">9. Your rights</h2>
+        <p>
+          You have rights under Australian privacy law, and you may have additional rights under other laws
+          (such as the GDPR if you are in the EU/UK). Because Rostrik stores your data on your device, you
+          can exercise most of these rights directly by accessing, correcting or deleting your data within
+          the app or your device settings. For any request you cannot action yourself, contact us at
+          <a href="mailto:rostrikapps@gmail.com">rostrikapps@gmail.com</a>.
+        </p>
+
+        <h2 id="international">10. International users</h2>
+        <p>
+          Rostrik is operated from Australia. Because your data stays on your device, your information is
+          not transferred internationally by us.
+        </p>
+
+        <h2 id="changes">11. Changes to this policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. When we do, we will revise the &ldquo;Last
+          updated&rdquo; date above. Material changes will be reflected here, and where appropriate, within
+          the app.
+        </p>
+
+        <h2 id="contact">12. Contact</h2>
+        <p>
+          Questions or requests about this policy can be sent to
           <a href="mailto:rostrikapps@gmail.com">rostrikapps@gmail.com</a>.
         </p>
       </div>
+
+      <!-- Website privacy notice.
+           Every sentence below was verified against the site on 17 Sep 2026. It stops being
+           true if the site gains any of: a form or email signup, a font/JS/CSS CDN, an embed
+           (YouTube, maps, social), analytics or ad tags, a tracking pixel, cookies or web
+           storage, or DNS proxied through a CDN such as Cloudflare. Update this notice and its
+           date before adding any of those. The email sentence assumes enquiries are only used
+           to reply. -->
+      <section class="addendum" id="website" aria-labelledby="website-title">
+        <p class="eyebrow">This website</p>
+        <h2 id="website-title">Website privacy notice</h2>
+        <p class="updated">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          Last updated: <time datetime="2026-09-17">17 September 2026</time>
+        </p>
+        <div class="prose">
+          <p>
+            The Rostrik website is a static site hosted on GitHub Pages. We do not run analytics or
+            advertising on it, and it does not set cookies or collect any information you enter.
+            When you visit, our hosting provider (GitHub) automatically logs technical information
+            including your IP address for security purposes. We do not have access to these logs.
+            See <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
+                   target="_blank" rel="noopener">GitHub&rsquo;s Privacy Statement</a> for how they handle
+            that data.
+          </p>
+          <p>
+            If you email us, we receive your email address and anything you include, and use it only
+            to respond to you.
+          </p>
+        </div>
+      </section>
 
       <p style="margin-top:2.5rem">
         <a class="btn btn--ghost" href="/">&larr; Back to Rostrik</a>
@@ -174,7 +288,7 @@
             <span class="brand__tag">Alarm &amp; Shift Planner</span>
           </span>
         </a>
-        <p>Roster-aware alarms for shift workers. Build the rotation once, wake up on time every time.</p>
+        <p>Roster-aware alarms for shift workers. Build the rotation once and your alarms follow it.</p>
 
         <div class="socials">
           <a class="social" href="https://www.facebook.com/share/1JUki1wME6/" target="_blank" rel="noopener me" aria-label="Rostrik on Facebook">

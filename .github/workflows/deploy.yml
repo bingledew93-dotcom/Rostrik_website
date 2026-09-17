@@ -21,16 +21,30 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          # Public files only: no dotfiles, README or full-size brand originals.
+          rsync -a --exclude '.*' --exclude '_site' --exclude 'README.md' --exclude 'assets/brand' ./ _site/
+
+          # The Play Store listing links to /home/privacy-policy, the old Google Sites URL.
+          # Publish full copies of the legal pages there rather than redirects, so the policy
+          # is readable at that address without relying on a redirect being followed.
+          # Their canonical tags point at /privacy/ and /terms/.
+          mkdir -p _site/home/privacy-policy _site/home/terms-of-use
+          cp privacy/index.html _site/home/privacy-policy/index.html
+          cp terms/index.html   _site/home/terms-of-use/index.html
 
       - name: Upload site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: _site
 
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

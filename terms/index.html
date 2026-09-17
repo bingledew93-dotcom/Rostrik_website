@@ -4,22 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Use — Rostrik</title>
-<meta name="description" content="The terms you agree to when you use the Rostrik app and website.">
+<meta name="description" content="The Terms of Use for the Rostrik alarm and shift planner app, operated by Rostrik Pty Ltd, Queensland.">
 <link rel="canonical" href="https://rostrik.com.au/terms/">
 <meta name="theme-color" content="#050a16">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Terms of Use — Rostrik">
-<meta property="og:description" content="The terms you agree to when you use the Rostrik app and website.">
+<meta property="og:description" content="The Terms of Use for the Rostrik alarm and shift planner app, operated by Rostrik Pty Ltd, Queensland.">
 <meta property="og:url" content="https://rostrik.com.au/terms/">
 <meta property="og:image" content="https://rostrik.com.au/assets/img/og-image.jpg">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="/assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -59,35 +57,18 @@
     <div class="wrap wrap--narrow" style="position:relative;z-index:2">
       <p class="eyebrow">Legal</p>
       <h1>Terms of Use</h1>
-      <p class="lede">The terms you agree to when you use the Rostrik app and this website.</p>
+      <p class="lede">The terms that apply when you download, install or use the Rostrik app.</p>
       <p class="updated">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
         </svg>
-        Last updated: <!-- UPDATE THIS DATE when you paste the terms in -->TBC
+        Last updated: <time datetime="2026-06-14">14 June 2026</time>
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap wrap--narrow">
-
-      <!-- ================================================================
-           PLACEHOLDER — DELETE THIS BLOCK once the real terms are pasted in
-           ================================================================ -->
-      <div class="placeholder">
-        <h3>For the site owner — remove before publishing</h3>
-        <p>
-          Paste the Terms of Use text from the Google&nbsp;Sites version of rostrik.com.au into the
-          sections below. The headings are a standard skeleton &mdash; rename, reorder or delete any
-          that don&rsquo;t apply, and delete this box and the &ldquo;Contents&rdquo; entries you
-          don&rsquo;t use.
-        </p>
-        <p style="margin-bottom:0">
-          Then set the <strong>Last updated</strong> date above. Keep this page at
-          <code>/terms/</code> so existing links keep working.
-        </p>
-      </div>
 
       <div class="callout">
         <span class="callout__icon" aria-hidden="true">
@@ -96,73 +77,208 @@
           </svg>
         </span>
         <div>
-          <strong>Rostrik is a planning aid, not a timekeeping system.</strong> Always check your
-          official roster with your employer. Read section&nbsp;5 below on alarm reliability.
+          <strong>Keep a backup alarm.</strong> Rostrik is a supplementary tool, not a guaranteed
+          alarm service. See <a href="#responsibilities">section&nbsp;2</a> and
+          <a href="#reliability">section&nbsp;3</a>.
         </div>
       </div>
 
       <nav class="toc" aria-label="Contents">
         <h2>Contents</h2>
         <ol>
-          <li><a href="#acceptance">Acceptance of these terms</a></li>
-          <li><a href="#licence">Your licence to use Rostrik</a></li>
-          <li><a href="#accounts">Accounts and your data</a></li>
-          <li><a href="#acceptable-use">Acceptable use</a></li>
-          <li><a href="#alarms">Alarm reliability and your responsibility</a></li>
-          <li><a href="#availability">Availability and changes to the app</a></li>
-          <li><a href="#ip">Intellectual property</a></li>
-          <li><a href="#third-party">Third-party stores and services</a></li>
-          <li><a href="#disclaimer">Disclaimers</a></li>
+          <li><a href="#what-rostrik-is">What Rostrik is</a></li>
+          <li><a href="#responsibilities">Your responsibilities</a></li>
+          <li><a href="#reliability">Reliability and device manufacturer (OEM) restrictions</a></li>
+          <li><a href="#no-warranty">&ldquo;As is&rdquo; &mdash; no warranty</a></li>
           <li><a href="#liability">Limitation of liability</a></li>
+          <li><a href="#acl">Your rights under the Australian Consumer Law</a></li>
+          <li><a href="#licence">Licence and acceptable use</a></li>
+          <li><a href="#ip">Intellectual property</a></li>
+          <li><a href="#changes">Changes to the app and these Terms</a></li>
           <li><a href="#termination">Termination</a></li>
+          <li><a href="#general">General</a></li>
           <li><a href="#governing-law">Governing law</a></li>
-          <li><a href="#contact">Contact us</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ol>
+        <p class="toc__extra">Also on this page: <a href="#website">Using this website</a></p>
       </nav>
 
       <div class="prose">
-        <h2 id="acceptance">1. Acceptance of these terms</h2>
-        <p>[Paste your acceptance clause here.]</p>
+        <p>
+          These Terms of Use (&ldquo;Terms&rdquo;) govern your use of the Rostrik mobile application
+          (&ldquo;Rostrik&rdquo;, &ldquo;the app&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;,
+          &ldquo;our&rdquo;), operated by Rostrik Pty.Ltd. of Queensland, Australia. By downloading,
+          installing or using Rostrik, you agree to these Terms. If you do not agree, do not use the app.
+        </p>
+        <p>Contact: <a href="mailto:rostrikapps@gmail.com">rostrikapps@gmail.com</a></p>
 
-        <h2 id="licence">2. Your licence to use Rostrik</h2>
-        <p>[Paste your licence grant here.]</p>
+        <h2 id="what-rostrik-is">1. What Rostrik is</h2>
+        <p>
+          Rostrik is a utility designed to assist shift workers by helping them manage rosters and
+          schedule alarms and reminders. Rostrik is a supplementary tool. It is not a guaranteed alarm
+          service, a timekeeping system of record, or a substitute for your own arrangements for waking
+          up and attending work.
+        </p>
 
-        <h2 id="accounts">3. Accounts and your data</h2>
-        <p>[Paste your accounts / user data clause here. Cross-reference the <a href="/privacy/">Privacy Policy</a>.]</p>
+        <h2 id="responsibilities">2. Your responsibilities</h2>
+        <p>
+          Because no alarm app can be guaranteed to fire on every device in every circumstance, you
+          agree that:
+        </p>
+        <ul>
+          <li>
+            You will keep at least one independent backup alarm (for example, your device&rsquo;s
+            built-in clock alarm or a second device) for any shift or event where being on time matters
+            to you.
+          </li>
+          <li>
+            You will configure your device to allow Rostrik to run as intended, including granting the
+            required permissions and adjusting any battery optimisation, &ldquo;deep sleep&rdquo;, or
+            app-restriction settings that your device manufacturer applies.
+          </li>
+          <li>
+            You are responsible for verifying that your alarms are set correctly and that your roster
+            data is accurate.
+          </li>
+        </ul>
 
-        <h2 id="acceptable-use">4. Acceptable use</h2>
-        <p>[Paste your acceptable use clause here.]</p>
+        <h2 id="reliability">3. Reliability and device manufacturer (OEM) restrictions</h2>
+        <p>
+          We strive to make Rostrik reliable. However, the timing and delivery of alarms is ultimately
+          controlled by your device&rsquo;s operating system and manufacturer. Device manufacturers
+          (OEMs) can unpredictably restrict, delay, or prevent alarms and background processes through
+          battery-saving features, aggressive task termination, power management, and operating-system
+          updates &mdash; and these behaviours are outside our control.
+        </p>
+        <p>
+          You acknowledge that Rostrik may not fire an alarm in every circumstance, and that this can
+          occur for reasons we cannot prevent.
+        </p>
 
-        <h2 id="alarms">5. Alarm reliability and your responsibility</h2>
-        <p>[Paste your clause about alarm reliability here &mdash; battery optimisation, do-not-disturb, device restarts, and the user&rsquo;s responsibility to verify their own roster and attendance.]</p>
+        <h2 id="no-warranty">4. &ldquo;As is&rdquo; &mdash; no warranty</h2>
+        <p>
+          To the maximum extent permitted by law, Rostrik is provided &ldquo;as is&rdquo; and
+          &ldquo;as available&rdquo;, without warranties of any kind, whether express or implied. We do
+          not warrant that the app will be uninterrupted, error-free, or that alarms will fire on every
+          occasion. This clause is subject to <a href="#acl">section 6</a> (Your rights under the
+          Australian Consumer Law).
+        </p>
 
-        <h2 id="availability">6. Availability and changes to the app</h2>
-        <p>[Paste your availability / changes clause here.]</p>
+        <h2 id="liability">5. Limitation of liability</h2>
+        <p>To the maximum extent permitted by law, and subject to <a href="#acl">section 6</a>:</p>
+        <ul>
+          <li>
+            We are not liable for any missed shift, missed event, lost wages, lost income, disciplinary
+            action, loss of employment, or any other loss or damage that results from a missed, delayed,
+            or failed alarm or notification, or from any other use of or inability to use Rostrik.
+          </li>
+          <li>
+            We are not liable for any indirect, incidental, special, or consequential loss arising out of
+            or in connection with the app.
+          </li>
+          <li>
+            <strong>Physical interactions with the app.</strong> We are not liable for any physical
+            damage to your device, property, or person resulting from physical interactions with the app,
+            including but not limited to shaking or tapping the device to dismiss alarms. You are
+            responsible for handling your device safely and being aware of your surroundings when
+            interacting with the app.
+          </li>
+          <li>
+            Our total aggregate liability arising out of or in connection with the app and these Terms,
+            to the extent it can lawfully be limited, is limited to AUD $0 where the app has been provided
+            to you free of charge, or otherwise to the amount you paid us for the app in the 12 months
+            preceding the relevant event.
+          </li>
+        </ul>
 
-        <h2 id="ip">7. Intellectual property</h2>
-        <p>[Paste your intellectual property clause here.]</p>
+        <h2 id="acl">6. Your rights under the Australian Consumer Law</h2>
+        <p>
+          Nothing in these Terms excludes, restricts or modifies any consumer guarantee, right or remedy
+          that you have under the Australian Consumer Law or any other law that cannot lawfully be
+          excluded.
+        </p>
+        <p>
+          Our goods and services come with guarantees that cannot be excluded under the Australian
+          Consumer Law. Where we are entitled to limit our liability for a breach of a consumer
+          guarantee, our liability is limited, at our option, to re-supplying the relevant service or
+          paying the cost of having it re-supplied, to the extent permitted by law.
+        </p>
+        <p>
+          The limitations in <a href="#no-warranty">sections 4</a> and <a href="#liability">5</a> apply
+          only to the extent they do not conflict with this section 6.
+        </p>
 
-        <h2 id="third-party">8. Third-party stores and services</h2>
-        <p>[Paste your clause covering Google&nbsp;Play, the Apple App&nbsp;Store and any third-party services here.]</p>
+        <h2 id="licence">7. Licence and acceptable use</h2>
+        <p>
+          We grant you a personal, non-exclusive, non-transferable, revocable licence to use Rostrik for
+          your own lawful, personal use. You agree not to copy, modify, reverse engineer, decompile,
+          redistribute, or attempt to extract the source code of the app, except to the extent permitted
+          by law. You must not use Rostrik for any unlawful purpose or in any way that could damage or
+          impair the app.
+        </p>
 
-        <h2 id="disclaimer">9. Disclaimers</h2>
-        <p>[Paste your disclaimer clause here.]</p>
+        <h2 id="ip">8. Intellectual property</h2>
+        <p>
+          Rostrik, including its name, design, code, and content (excluding data you enter), is owned by
+          us or our licensors and is protected by applicable intellectual property laws. These Terms do
+          not transfer any ownership rights to you.
+        </p>
 
-        <h2 id="liability">10. Limitation of liability</h2>
-        <p>[Paste your limitation of liability clause here.]</p>
+        <h2 id="changes">9. Changes to the app and these Terms</h2>
+        <p>
+          We may update, change, suspend or discontinue Rostrik or any of its features at any time. We
+          may also update these Terms from time to time; the &ldquo;Last updated&rdquo; date above will
+          reflect the current version. Your continued use of the app after changes take effect
+          constitutes acceptance of the updated Terms.
+        </p>
 
-        <h2 id="termination">11. Termination</h2>
-        <p>[Paste your termination clause here.]</p>
+        <h2 id="termination">10. Termination</h2>
+        <p>
+          You may stop using Rostrik at any time by uninstalling it. We may suspend or terminate your
+          access if you breach these Terms or use the app in a way that is unlawful or harmful.
+        </p>
+
+        <h2 id="general">11. General</h2>
+        <p>
+          If any provision of these Terms is found to be unenforceable or invalid, that provision will be
+          limited or removed to the minimum extent necessary, and the remaining provisions will continue
+          in full force. Our failure to enforce any right or provision is not a waiver of that right or
+          provision. These Terms, together with our <a href="/privacy/">Privacy Policy</a>, are the
+          entire agreement between you and us regarding the app.
+        </p>
 
         <h2 id="governing-law">12. Governing law</h2>
-        <p>[Paste your governing law clause here.]</p>
-
-        <h2 id="contact">13. Contact us</h2>
         <p>
-          Questions about these terms can be sent to
+          These Terms are governed by the laws of Queensland, Australia. You and we submit to the
+          non-exclusive jurisdiction of the courts of Queensland and the Commonwealth of Australia,
+          without affecting any rights you have under the Australian Consumer Law.
+        </p>
+
+        <h2 id="contact">13. Contact</h2>
+        <p>
+          Questions about these Terms can be sent to
           <a href="mailto:rostrikapps@gmail.com">rostrikapps@gmail.com</a>.
         </p>
       </div>
+
+      <section class="addendum" id="website" aria-labelledby="website-title">
+        <p class="eyebrow">This website</p>
+        <h2 id="website-title">Using this website</h2>
+        <p class="updated">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          Last updated: <time datetime="2026-09-17">17 September 2026</time>
+        </p>
+        <div class="prose">
+          <p>
+            The content on this website is general information about the Rostrik app. It is provided
+            &ldquo;as is&rdquo;, and we do not warrant that the site will always be available or free of
+            errors. The Rostrik name, logo, branding and website content belong to us. Nothing in this
+            section limits your rights under the Australian Consumer Law.
+          </p>
+        </div>
+      </section>
 
       <p style="margin-top:2.5rem">
         <a class="btn btn--ghost" href="/">&larr; Back to Rostrik</a>
@@ -181,7 +297,7 @@
             <span class="brand__tag">Alarm &amp; Shift Planner</span>
           </span>
         </a>
-        <p>Roster-aware alarms for shift workers. Build the rotation once, wake up on time every time.</p>
+        <p>Roster-aware alarms for shift workers. Build the rotation once and your alarms follow it.</p>
 
         <div class="socials">
           <a class="social" href="https://www.facebook.com/share/1JUki1wME6/" target="_blank" rel="noopener me" aria-label="Rostrik on Facebook">

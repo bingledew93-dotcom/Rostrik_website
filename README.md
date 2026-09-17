@@ -16,13 +16,15 @@ privacy/index.html      Privacy Policy      <- needs your text pasted in
 terms/index.html        Terms of Use        <- needs your text pasted in
 404.html                Not-found page (GitHub Pages serves this automatically)
 
-privacy-policy/         Redirects to /privacy/  (old Google Sites URLs)
+home/                   Redirects to /  (old Google Sites home page)
+privacy-policy/         Redirects to /privacy/
 terms-of-use/           Redirects to /terms/
 terms-of-service/       Redirects to /terms/
 
 assets/css/site.css     All styling
 assets/js/site.js       Nav, scroll reveal, hero canvas, screen cycling
 assets/js/planner.js    The interactive rotation planner in the "Try it" section
+assets/fonts/           Manrope, self-hosted (SIL Open Font License in OFL.txt)
 assets/img/             Web-optimised images (logo mark, favicons, app screens)
 assets/brand/           Original full-size source images, kept for future edits
 
@@ -34,44 +36,50 @@ robots.txt, sitemap.xml SEO
 
 ---
 
-## Before this goes live
+## Old Google Sites URLs
 
-1. **Paste the legal text.** `privacy/index.html` and `terms/index.html` have the
-   section headings in place and a `[Paste ... here]` line under each. Replace those
-   lines with the text from the current Google Sites site, set the **Last updated**
-   date near the top, then delete the orange "For the site owner" box.
-2. **Point the domain at GitHub Pages** (see below).
-3. **Check the Google Play listing.** Its privacy policy URL should be
-   `https://rostrik.com.au/privacy/`.
+The Play Store listing links its privacy policy to
+`https://www.rostrik.com.au/home/privacy-policy`. The deploy workflow publishes full copies
+of `/privacy/` and `/terms/` at `/home/privacy-policy/` and `/home/terms-of-use/`, so those
+old addresses keep showing the real documents. The copies are generated on every deploy, so
+only ever edit `privacy/index.html` and `terms/index.html`.
+
+Once the Play Console privacy policy URL has been updated to `https://rostrik.com.au/privacy/`,
+the copies can stay as a safety net or be removed from the workflow.
 
 ---
 
 ## Deploying
 
-The site deploys automatically. Every push to `main` runs
-`.github/workflows/deploy.yml`, which publishes the repository root to GitHub Pages.
+Every push to `main` runs `.github/workflows/deploy.yml`, which assembles the public files
+into `_site/` (leaving out this README and `assets/brand/`) and publishes them to GitHub Pages.
+It can also be run by hand from the **Actions** tab.
 
-**One-time setup:**
+GitHub Pages is set to deploy from GitHub Actions, with the custom domain `rostrik.com.au`.
 
-1. In the repo, go to **Settings → Pages** and set **Source** to *GitHub Actions*.
-2. Under the same page, set the **Custom domain** to `rostrik.com.au` and tick
-   **Enforce HTTPS** once the certificate is issued (that can take an hour or so).
-3. At your domain registrar, replace the Google Sites DNS records with:
+### DNS (VentraIP)
 
-   | Type  | Name  | Value                  |
-   |-------|-------|------------------------|
-   | A     | `@`   | `185.199.108.153`      |
-   | A     | `@`   | `185.199.109.153`      |
-   | A     | `@`   | `185.199.110.153`      |
-   | A     | `@`   | `185.199.111.153`      |
-   | CNAME | `www` | `<username>.github.io.` |
+| Action | Type  | Host  | Value                          |
+|--------|-------|-------|--------------------------------|
+| Add    | A     | `@`   | `185.199.108.153`              |
+| Add    | A     | `@`   | `185.199.109.153`              |
+| Add    | A     | `@`   | `185.199.110.153`              |
+| Add    | A     | `@`   | `185.199.111.153`              |
+| Add    | AAAA  | `@`   | `2606:50c0:8000::153`          |
+| Add    | AAAA  | `@`   | `2606:50c0:8001::153`          |
+| Add    | AAAA  | `@`   | `2606:50c0:8002::153`          |
+| Add    | AAAA  | `@`   | `2606:50c0:8003::153`          |
+| Change | CNAME | `www` | `bingledew93-dotcom.github.io` (was `ghs.googlehosted.com`) |
 
-   (Those four A records are GitHub's published Pages addresses. Check
-   [GitHub's docs](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)
-   if they ever change.)
+**Leave the MX records and the `v=spf1` TXT record alone** — they run the domain's email.
+The `google-site-verification` TXT record is harmless; keep it if Google Search Console
+uses it.
 
-DNS can take a few hours to propagate. Until it does, the site is reachable at the
-`github.io` URL shown in the Actions run summary.
+GitHub's published Pages addresses are in
+[GitHub's docs](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+if they ever change. `www.rostrik.com.au` redirects to `rostrik.com.au` automatically.
+After DNS propagates, GitHub issues the HTTPS certificate; then tick **Enforce HTTPS** under
+**Settings → Pages**.
 
 ---
 
@@ -120,6 +128,11 @@ top of `assets/js/planner.js` — each is a list with one entry per day
   artwork. If you'd prefer the official badge, download it from the
   [Google Play brand guidelines](https://play.google.com/intl/en_us/badges/) and
   swap it in.
+- The site makes no third-party requests, sets no cookies and stores nothing in the
+  browser: the font is self-hosted, and there are no forms, embeds, analytics or
+  tracking scripts. The **Website privacy notice** at the bottom of `/privacy/` states
+  this publicly. Before adding a form, embed, analytics, a CDN-hosted script or font,
+  or putting the domain behind Cloudflare's proxy, update that notice and its date.
 - The site is dark-only by design, matching the app.
 - Animations respect `prefers-reduced-motion`: the hero canvas, screen cycling and
   all reveal transitions switch off for anyone who has that set.
