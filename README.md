@@ -112,6 +112,11 @@ JSON-LD block at the top of `index.html`.
 phone screen to 312 × 683 and save it into `assets/img/screens/`. The crop used for
 the current set is `(358, 145) → (670, 828)` out of the 1024 × 1024 originals.
 
+**Update the share image.** `assets/img/og-image.jpg` is what Facebook, X, iMessage etc. show
+when someone shares a link. It must be 1200 × 630. The current one is made from
+`assets/brand/rostrik-banner.png`, with the dark sky at the top extended slightly to fit that
+shape. After changing it, re-scrape the URL in Facebook's Sharing Debugger so its cache updates.
+
 **Adjust the rotation planner.** Patterns are defined in the `PATTERNS` object at the
 top of `assets/js/planner.js` — each is a list with one entry per day
 (`'day'`, `'arvo'`, `'night'` or `'off'`). Add a pattern there and a matching
